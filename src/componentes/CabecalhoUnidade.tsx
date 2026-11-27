@@ -26,7 +26,7 @@ export function CabecalhoUnidade({ nome, unidade, aoSair }: CabecalhoUnidadeProp
 
 const styles = StyleSheet.create({
   cabecalho: {
-    backgroundColor: '#0F1B33',
+    backgroundColor: '#0F766E',
     paddingTop: 52,
     paddingHorizontal: 16,
     paddingBottom: 14,

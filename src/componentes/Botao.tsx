@@ -10,7 +10,7 @@ interface BotaoProps {
 }
 
 const CORES: Record<Variante, { fundo: string; texto: string }> = {
-  primario: { fundo: '#14A5C4', texto: '#FFFFFF' },
+  primario: { fundo: '#0F766E', texto: '#FFFFFF' },
   secundario: { fundo: '#E2E8F0', texto: '#0F1B33' },
   perigo: { fundo: '#DC2626', texto: '#FFFFFF' },
 };

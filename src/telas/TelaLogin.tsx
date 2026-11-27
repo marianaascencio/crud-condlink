@@ -34,8 +34,8 @@ export function TelaLogin({ aoEntrar }: TelaLoginProps) {
 
   return (
     <View style={styles.tela}>
-      <Text style={styles.marca}>Condlink</Text>
-      <Text style={styles.subtitulo}>Moradores da minha unidade</Text>
+      <Text style={styles.marca}>Meu Condomínio</Text>
+      <Text style={styles.subtitulo}>Cuide de quem mora com você</Text>
 
       <Campo
         rotulo="Usuário"
@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
   marca: {
     fontSize: 36,
     fontWeight: 'bold',
-    color: '#0F1B33',
+    color: '#0F766E',
     textAlign: 'center',
   },
   subtitulo: {

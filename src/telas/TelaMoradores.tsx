@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { FlatList, StyleSheet, Text, TextInput, View } from 'react-native';
 import { cadastrarMorador, DadosMorador, MORADOR_VAZIO } from '../api/cadastrarMorador';
 import { editarMorador } from '../api/editarMorador';
 import { inativarMorador } from '../api/inativarMorador';
@@ -24,6 +24,7 @@ export function TelaMoradores({ sessao, unidade }: TelaMoradoresProps) {
   const [cadastrando, setCadastrando] = useState(false);
   const [editando, setEditando] = useState<Morador | null>(null);
   const [inativando, setInativando] = useState<Morador | null>(null);
+  const [busca, setBusca] = useState('');
 
   async function carregar() {
     setCarregando(true);
@@ -65,6 +66,10 @@ export function TelaMoradores({ sessao, unidade }: TelaMoradoresProps) {
     await carregar();
   }
 
+  const moradoresFiltrados = moradores.filter((m) =>
+    m.nome.toLowerCase().includes(busca.trim().toLowerCase()),
+  );
+
   return (
     <View style={styles.tela}>
       <Botao
@@ -74,8 +79,16 @@ export function TelaMoradores({ sessao, unidade }: TelaMoradoresProps) {
 
       {erro ? <Text style={styles.erro}>{erro}</Text> : null}
 
+      <TextInput
+        style={styles.busca}
+        placeholder="Buscar morador pelo nome"
+        placeholderTextColor="#94A3B8"
+        value={busca}
+        onChangeText={setBusca}
+      />
+
       <FlatList
-        data={moradores}
+        data={moradoresFiltrados}
         keyExtractor={(morador) => morador.id}
         refreshing={carregando}
         onRefresh={carregar}
@@ -193,6 +206,17 @@ const styles = StyleSheet.create({
   },
   erro: {
     color: '#DC2626',
+    marginTop: 12,
+  },
+  busca: {
+    backgroundColor: '#FFFFFF',
+    borderColor: '#CBD5E1',
+    borderWidth: 1,
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    fontSize: 16,
+    color: '#0F1B33',
     marginTop: 12,
   },
   vazio: {
